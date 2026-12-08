@@ -11,6 +11,7 @@ import { ImageInput, PageTitle } from "@/components/admin/ui";
 import { toast } from "@/lib/slices";
 import { errMsg } from "@/lib/fmt";
 import { CHARTS } from "@/lib/sizeCharts";
+import RichTextEditor from "@/components/admin/RichTextEditor";
 
 const BLANK = {
   title: "",
@@ -214,15 +215,12 @@ export default function ProductForm() {
           </select>
         </div>
         <div className="sm:col-span-2">
-          <label className="label" htmlFor="d">
-            Description
-          </label>
-          <textarea
-            id="d"
-            rows={4}
-            className="input"
+          <span className="label">
+            Description (use the toolbar for titles, bold and bullet points)
+          </span>
+          <RichTextEditor
             value={f.description}
-            onChange={set("description")}
+            onChange={(html) => setF((p) => ({ ...p, description: html }))}
           />
         </div>
         <div>
