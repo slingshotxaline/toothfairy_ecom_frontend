@@ -20,6 +20,9 @@
   --hero-bg: #f0e7e2;
   --hero-fg: #5b3a2e;
   --primary: #263055;
+  --radius: 0px;
+  --btn-radius: 0px;
+  --container: 1200px;
 }
 html {
   scroll-behavior: smooth;
@@ -55,12 +58,15 @@ body {
   }
   .input {
     @apply w-full border border-line bg-bg px-3 py-2.5 text-sm text-fg placeholder:text-muted placeholder:opacity-60 focus:border-accent focus:outline-none;
+    border-radius: var(--radius);
   }
   .btn {
     @apply inline-flex items-center justify-center bg-btn px-6 py-3 text-[11px] uppercase tracking-wider2 text-btn-fg transition hover:opacity-90 disabled:opacity-50;
+    border-radius: var(--btn-radius);
   }
   .btn-ghost {
     @apply inline-flex items-center justify-center border border-line px-4 py-2 text-[11px] uppercase tracking-wider2 text-fg transition hover:border-accent;
+    border-radius: var(--btn-radius);
   }
   .chip {
     @apply rounded-full border border-line px-4 py-1.5 text-sm transition hover:border-accent;
@@ -70,6 +76,7 @@ body {
   }
   .panel {
     @apply border border-line bg-surface p-5;
+    border-radius: var(--radius);
   }
   .th {
     @apply px-3 py-2 text-left text-[10px] font-normal uppercase tracking-wider2 text-muted;
@@ -130,3 +137,11 @@ body {
 .rte:focus {
   outline: none;
 }
+
+/* ---- Theme controls from Admin → Theme ---- */
+.max-w-\[1200px\] {
+  max-width: var(--container, 1200px);
+} /* "Maximum content width" */
+.aspect-\[4\/5\] {
+  border-radius: var(--radius, 0px);
+} /* product images and gallery */
