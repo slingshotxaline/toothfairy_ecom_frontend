@@ -11,11 +11,12 @@ export default function ProductCard({ p, index = 0 }) {
   const slides = imgs.length || 2;
   const [i, setI] = useState(0);
   const step = (e, n) => { e.preventDefault(); e.stopPropagation(); setI((i + n + slides) % slides); };
+  const isMale = ['boys', 'men'].includes(p.category?.slug);
   return (
     <Link href={`/product/${p.slug}`} className="group block">
       <div className="relative aspect-[4/5] overflow-hidden" style={{ background: TINTS[index % 4] }}>
         {imgs.length ? <img src={imgs[i]} alt={p.title} loading="lazy" className="h-full w-full object-cover" />
-          : <div className="grid h-full place-items-center"><Garment kind={p.ageGroup === 'newborn' ? 'romper' : p.style === 'boy' ? 'kurta' : 'dress'} color={i ? 'sand' : 'blush'} className="h-[88%]" id={`c${p.id}${i}`} /></div>}
+          : <div className="grid h-full place-items-center"><Garment kind={p.ageGroup === 'newborn' ? 'romper' : isMale ? 'kurta' : 'dress'} color={i ? 'sand' : 'blush'} className="h-[88%]" id={`c${p.id}${i}`} /></div>}
         {p.soldOut && <span className="absolute left-2 top-2 bg-bg px-2.5 py-1.5 text-[10px] uppercase tracking-wider2 text-fg">Sold out</span>}
         {p.onSale && !p.soldOut && <span className="absolute left-2 top-2 bg-accent px-2.5 py-1.5 text-[10px] uppercase tracking-wider2 text-bg">Sale</span>}
         {slides > 1 && (

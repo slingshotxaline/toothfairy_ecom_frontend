@@ -10,6 +10,7 @@ import {
 import { ImageInput, PageTitle } from "@/components/admin/ui";
 import { toast } from "@/lib/slices";
 import { errMsg } from "@/lib/fmt";
+import { CHARTS } from "@/lib/sizeCharts";
 
 const BLANK = {
   title: "",
@@ -18,7 +19,7 @@ const BLANK = {
   brandId: "",
   categoryId: "",
   ageGroup: "toddlers",
-  style: "girl",
+  style: "single",
   basePrice: "",
   salePrice: "",
   saleStartsAt: "",
@@ -47,6 +48,7 @@ export default function ProductForm() {
   const [save, { isLoading }] = useAdminSaveMutation();
   const [upload, up] = useUploadMutation();
   const [f, setF] = useState(BLANK);
+
   useEffect(() => {
     if (existing)
       setF({
@@ -83,6 +85,17 @@ export default function ProductForm() {
         d(toast(errMsg(x)));
       }
   };
+
+  // Add every size from the client's size chart for the chosen category.
+  const chartSlug = cats.find((c) => c.id === f.categoryId)?.slug;
+  const addChartSizes = () => {
+    const have = new Set(f.variants.map((v) => v.size));
+    const add = CHARTS[chartSlug].sizes
+      .filter((s) => !have.has(s))
+      .map((s) => ({ size: s, color: "", sku: "", price: "", stock: 0 }));
+    setF((p) => ({ ...p, variants: [...p.variants, ...add] }));
+  };
+
   const submit = async (e) => {
     e.preventDefault();
     try {
@@ -99,7 +112,7 @@ export default function ProductForm() {
   };
 
   return (
-    <form onSubmit={submit} className="container mx-auto gap-6">
+    <form onSubmit={submit} className="container mx-auto grid gap-6">
       <PageTitle
         action={
           <button className="btn" disabled={isLoading}>
@@ -109,6 +122,7 @@ export default function ProductForm() {
       >
         {isNew ? "New product" : "Edit product"}
       </PageTitle>
+
       <section className="panel grid gap-4 sm:grid-cols-2">
         <div>
           <label className="label" htmlFor="t">
@@ -179,14 +193,14 @@ export default function ProductForm() {
             value={f.ageGroup}
             onChange={set("ageGroup")}
           >
-            {["newborn", "toddlers", "kids", "teenagers"].map((x) => (
+            {["newborn", "toddlers", "kids", "teenagers", "adult"].map((x) => (
               <option key={x}>{x}</option>
             ))}
           </select>
         </div>
         <div>
           <label className="label" htmlFor="y">
-            Style
+            Set type
           </label>
           <select
             id="y"
@@ -194,7 +208,7 @@ export default function ProductForm() {
             value={f.style}
             onChange={set("style")}
           >
-            {["girl", "boy", "twinning"].map((x) => (
+            {["single", "twinning"].map((x) => (
               <option key={x}>{x}</option>
             ))}
           </select>
@@ -335,23 +349,34 @@ export default function ProductForm() {
       </section>
 
       <section className="panel grid gap-4">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-2">
           <h2 className="eyebrow">Inventory and variants</h2>
-          <button
-            type="button"
-            className="btn-ghost"
-            onClick={() =>
-              setF({
-                ...f,
-                variants: [
-                  ...f.variants,
-                  { size: "", color: "", sku: "", price: "", stock: 0 },
-                ],
-              })
-            }
-          >
-            Add variant
-          </button>
+          <div className="flex gap-2">
+            {CHARTS[chartSlug] && (
+              <button
+                type="button"
+                className="btn-ghost"
+                onClick={addChartSizes}
+              >
+                Add sizes from size chart
+              </button>
+            )}
+            <button
+              type="button"
+              className="btn-ghost"
+              onClick={() =>
+                setF({
+                  ...f,
+                  variants: [
+                    ...f.variants,
+                    { size: "", color: "", sku: "", price: "", stock: 0 },
+                  ],
+                })
+              }
+            >
+              Add variant
+            </button>
+          </div>
         </div>
         {f.variants.length === 0 ? (
           <div className="grid gap-4 sm:grid-cols-2">
