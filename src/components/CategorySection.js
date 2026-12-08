@@ -3,13 +3,13 @@ import Link from 'next/link';
 import { CategoryArt } from './Garment';
 import { useCategoriesQuery, useSettingsQuery } from '@/lib/api';
 
-const ART = { 'new-born': 'romper', toddlers: 'dress', kids: 'kids', teenagers: 'teen' };
+const ART = { boys: 'boys', girls: 'girls', men: 'men', women: 'women' };
 const TINT = ['#faf7f5', '#faf7f2', '#f5f2f0', '#f6f2f1'];
 const DEFAULTS = [
-  { title: 'New Born', sub: '0–12 months', href: '/shop?category=new-born', art: 'romper' },
-  { title: 'Toddlers', sub: '1–4 years', href: '/shop?category=toddlers', art: 'dress' },
-  { title: 'Kids', sub: '5–10 years', href: '/shop?category=kids', art: 'kids' },
-  { title: 'Teenagers', sub: '11–16 years', href: '/shop?category=teenagers', art: 'teen' },
+  { title: 'Boys', sub: '0–16 years', href: '/shop?category=boys', art: 'boys' },
+  { title: 'Girls', sub: '0–16 years', href: '/shop?category=girls', art: 'girls' },
+  { title: 'Men', sub: 'Adult', href: '/shop?category=men', art: 'men' },
+  { title: 'Women', sub: 'Adult', href: '/shop?category=women', art: 'women' },
 ];
 
 // Layout is controlled from Admin → Home layout: "dynamic" (from Categories) or "static" (hand-made cards).

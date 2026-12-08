@@ -39,6 +39,10 @@ export default function Garment({ kind = 'dress', color = 'blush', trim = '#f5ee
 }
 
 export function CategoryArt({ art = 'dress', className = '' }) {
+  if (art === 'boys') return <Garment kind="kurta" color="navy" dots={false} trim="#e3d3bb" className={className} id="b1" />;
+  if (art === 'girls') return <Garment kind="dress" color="blush" className={className} id="b2" />;
+  if (art === 'men') return <Garment kind="kurta" color="sage" dots={false} className={className} id="b3" />;
+  if (art === 'women') return <Garment kind="dress" color="sand" long className={className} id="b4" />;
   if (art === 'romper') return <Garment kind="romper" color="rose" dots={false} className={className} id="a1" />;
   if (art === 'kids') return (
     <div className={`flex items-end justify-center gap-1 ${className}`}>
