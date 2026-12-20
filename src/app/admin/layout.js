@@ -16,7 +16,7 @@ const NAV = [
   ["Inventory", "/admin/inventory"],
   ["Coupons", "/admin/coupons"],
   ["Shipping", "/admin/shipping"],
-  ["Customers & staff", "/admin/users"],
+  ["Control Panel", "/admin/users"],
   ["Home layout", "/admin/home-layout"],
   ["Theme", "/admin/theme"],
   ["Settings", "/admin/settings"],

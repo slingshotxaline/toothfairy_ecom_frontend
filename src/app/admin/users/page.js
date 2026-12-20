@@ -16,7 +16,7 @@ export default function Users() {
   const isAdmin = me?.role === 'ADMIN';
   return (
     <>
-      <PageTitle>Customers and staff</PageTitle>
+      <PageTitle>Control Panel</PageTitle>
       {isAdmin && (
         <form onSubmit={(e) => { e.preventDefault(); run({ path: 'users', body: f }, 'Account created.').then(() => setF({ name: '', email: '', password: '', role: 'STAFF' })); }} className="panel mb-6 grid gap-3 sm:grid-cols-5">
           <input required placeholder="Name" aria-label="Name" className="input" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
